@@ -4,7 +4,7 @@
 A web-based tool for parsing Context-Free Grammars (CFG), detecting grammatical ambiguity, and providing interactive visualizations of parse trees. Built with React on the frontend and Flask on the backend, it utilizes Natural Language Toolkit (NLTK) to perform robust parsing and logic generation.
 
 ## Features
-- **Ambiguity Analysis & Explanation**: Evaluates generic context-free grammars, detects ambiguity, and provides intelligent, pattern-based feedback explaining *why* a grammar is ambiguous and *how* to fix it (e.g., precedence issues vs. recursive ambiguity).
+- **Ambiguity Analyzer, Debugger & Fixer**: Evaluates generic context-free grammars, detects ambiguity, and provides intelligent, pattern-based feedback explaining *why* a grammar is ambiguous. It also extracts the exact problematic rule and generates a ready-to-use fixed grammar snippet.
 - **Parse Tree Visualization**: Converts parse results into interactive, web-based graphical trees via D3.js.
 - **Dynamic Interaction**: Removes terminal nodes interactively and updates structural logic in real-time.
 - **Pre-configured Examples**: Test environments with established ambiguous and non-ambiguous cases.
@@ -126,8 +126,10 @@ The React frontend communicates with the Flask backend through a clean, dedicate
 {
   "status": "Ambiguous" | "Unambiguous" | "Not Recognized",
   "bg_color": "red" | "green" | "gray",
-  "reason": "Ambiguity due to missing operator precedence rules.",
-  "suggestion": "Split grammar into levels (e.g., Expr -> Expr + Term, Term -> Term * Factor).",
+  "reason": "Ambiguity occurs because the grammar does not define operator precedence...",
+  "suggestion": "Define precedence levels by splitting grammar rules...",
+  "problematic_rule": "E -> E + E",
+  "fixed_grammar": "Expr -> Expr + Term | Term\nTerm -> Term * Factor | Factor\nFactor -> number",
   "trees": [
     {
       "name": "S",
@@ -175,9 +177,9 @@ User clicks "Parse & Analyze"
   → Index.tsx validates inputs
   → parseCFG(grammar, input)        [src/api/parseApi.ts]
   → POST /parse                     [Flask backend]
-  ← { status, bg_color, trees, reason, suggestion }
+  ← { status, bg_color, trees, reason, suggestion, problematic_rule, fixed_grammar }
   → setResult(response)
-  → ResultPanel renders status banner, explanation, and suggested fix
+  → ResultPanel renders status banner, explanation, problematic rule, and fixed grammar snippet
   → TreeViewer renders D3.js parse trees (side-by-side if multiple)
 ```
 

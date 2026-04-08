@@ -72,6 +72,18 @@ export default function ResultPanel({ result, isLoading }: ResultPanelProps) {
           <p className="text-muted-foreground mt-0.5 whitespace-pre-wrap">{result.reason}</p>
         </div>
         
+        {result.status === 'Ambiguous' && result.problematic_rule && result.fixed_grammar && (
+          <div className="text-sm border-t border-border pt-3 mt-1">
+            <span className="font-semibold text-foreground">Cause of Ambiguity:</span>
+            <div className="mt-1 mb-3">
+              <span className="text-red-400 font-mono bg-red-500/10 px-2 py-1 rounded text-xs border border-red-500/20">{result.problematic_rule}</span>
+            </div>
+            
+            <span className="font-semibold text-foreground block mb-1">Suggested Fixed Grammar:</span>
+            <pre className="text-muted-foreground bg-secondary/50 p-3 rounded-md border border-border overflow-x-auto whitespace-pre-wrap font-mono text-xs max-h-48 overflow-y-auto">{result.fixed_grammar}</pre>
+          </div>
+        )}
+
         <div className="text-sm p-3 bg-secondary/50 rounded-md border border-border">
           <div className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
             <Info className="w-4 h-4 text-blue-400" />

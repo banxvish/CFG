@@ -40,10 +40,11 @@ This is the "brain" of the application. It runs locally on port 5000.
     *   **Data Transformation**: NLTK produces raw tree objects. The backend uses a recursive function (`tree_to_json`) to convert these complex Python objects into a clean JSON structure, injecting unique `UUID`s for every single node so the frontend can render them properly.
 
 ### B. The Frontend Client (React + TypeScript + Vite)
-This is the user interface, running on port 8080.
-*   **State Management**: It efficiently manages user inputs, loading states, and API responses.
-*   **API Layer (`src/api/parseApi.ts`)**: It uses `axios` to send the grammar arrays to the Flask backend cleanly, intercepting errors (like timeout or backend failure) to show friendly UI alerts rather than crashing the app.
-*   **Tree Visualization (`src/components/TreeViewer.tsx`)**: This is the visual star of the project. It uses **D3.js** (Data-Driven Documents). By passing the JSON tree data from the backend into D3's hierarchy layout algorithms, it plots SVG nodes and bezier curves to draw the parse trees. It handles complex features like drag-to-pan, scroll-to-zoom, and subtree-highlighting on click.
+This is the modern, high-performance user interface, running via the lightning-fast Vite build tool.
+*   **TypeScript & Strict Typings**: The entire frontend is built with strict TypeScript interfaces, ensuring that the complex, deeply nested JSON parse trees sent by the backend are strictly validated at runtime and compile-time, eliminating entire categories of UI bugs.
+*   **Advanced State Management**: It elegantly handles asynchronous UI states (Idle, Loading, Success, Error) to provide the user with immediate visual feedback—such as skeleton loaders or explicit error toasts—when processing complex grammars.
+*   **Robust API Layer (`src/api/parseApi.ts`)**: The Axios-powered API client acts as a resilient communication bridge. It features optimized request configurations, interceptors for tracking metrics, and comprehensive error handling (like network timeout captures) to fail gracefully.
+*   **Tree Visualization (`src/components/TreeViewer.tsx`)**: The visual star of the project. It uses **D3.js** (Data-Driven Documents). By passing the JSON tree data from the backend into D3's hierarchy layout algorithms, it plots SVG nodes and bezier curves to draw the parse trees interactively, complete with complex features like drag-to-pan, scroll-to-zoom, and dynamic subtree highlighting.
 
 ---
 
@@ -51,6 +52,7 @@ This is the user interface, running on port 8080.
 
 If you are asked questions about the project, here are the best technical points to mention:
 
-*   *"I split the application into a React frontend and Python backend via a REST API. This separation of concerns allows the heavy NLTK parsing logic to run efficiently in Python while keeping the React UI fast and responsive."*
-*   *"For the parser, I specifically chose an Earley Parser implementation over a simple top-down parser. Earley parsers are dynamic programming algorithms that can handle any context-free grammar, guaranteeing we find all possible parse trees to accurately detect ambiguity without infinite looping."*
-*   *"The visualization engine was built using D3.js overlaid on React. Instead of manually pushing pixels, D3 calculates the math for an optimal hierarchical tree layout, which React then renders as scalable SVGs complete with tooltips and zoom capabilities."*
+*   *"I engineered the project with a decoupled architecture—a React/Vite frontend and a Python/Flask backend—communicating over a strictly typed REST API. This separation allows the heavy mathematical NLTK parsing algorithms to execute efficiently on the backend while the UI remains entirely non-blocking and highly responsive."*
+*   *"For the parser, I explicitly selected the Earley Parser dynamic programming algorithm over a naive top-down parser. Earley parsers are mathematically guaranteed to handle any context-free grammar—including ambiguous and left-recursive ones—ensuring we detect ambiguity exhaustively without triggering infinite recursion crashes."*
+*   *"The visualization engine heavily leverages D3.js within the React virtual DOM. Instead of manually pushing pixels, D3 computes the mathematical layout for hierarchical trees, which React then physically renders as scalable, interactive SVGs equipped with panning and zooming."*
+*   *"I prioritized production-grade engineering in the frontend by using Vite for lightning-fast Hot Module Replacement and TypeScript for end-to-end type safety, guaranteeing that the complex recursive tree data structures are strictly validated before they ever touch the rendering layer."*

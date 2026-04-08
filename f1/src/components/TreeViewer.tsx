@@ -122,7 +122,7 @@ export default function TreeViewer({ trees, isAmbiguous }: TreeViewerProps) {
         event.stopPropagation();
         const nodeId = d.data.id || '';
         setHighlightedNode(prev => prev === nodeId ? null : nodeId);
-        
+
         // Highlight subtree
         const subtreeNodes = new Set<string>();
         function collectIds(node: d3.HierarchyNode<TreeNode>) {
@@ -167,8 +167,8 @@ export default function TreeViewer({ trees, isAmbiguous }: TreeViewerProps) {
 
     const svg = d3.select(container)
       .append('svg')
-      .attr('width', width)
-      .attr('height', height)
+      .attr('width', '100%')
+      .attr('height', '100%')
       .attr('class', 'tree-container');
 
     // Zoom

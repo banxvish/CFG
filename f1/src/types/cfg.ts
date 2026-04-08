@@ -18,6 +18,8 @@ export interface ParseResult {
   trees: TreeNode[];
   reason: string;
   suggestion: string;
+  problematic_rule?: string;
+  fixed_grammar?: string;
 }
 
 export type AppMode = 'parsing' | 'ambiguity' | 'examples';
